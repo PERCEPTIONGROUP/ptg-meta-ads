@@ -16,19 +16,33 @@ h2 { font: 700 34px/1.1 H; margin: 72px 0 8px; }
 .meta { display: flex; flex-wrap: wrap; gap: 8px; margin: 12px 0 0; }
 .meta span { background: #fff; border: 1px solid #e3e3dc; border-radius: 999px; padding: 6px 14px; font-size: 14px; }
 .how { color: #555; max-width: 820px; margin: 10px 0 0; }
-.ad { display: grid; grid-template-columns: 210px 150px 1fr; gap: 20px; background: #fff; border: 1px solid #e3e3dc; border-radius: 18px; padding: 20px; margin-top: 18px; align-items: start; }
+.ad { display: grid; grid-template-columns: 210px 150px minmax(0, 1fr); gap: 20px; background: #fff; border: 1px solid #e3e3dc; border-radius: 18px; padding: 20px; margin-top: 18px; align-items: start; }
 .ad img { width: 100%; border-radius: 8px; display: block; }
 .ad .cap { font-size: 12px; color: #777; margin-top: 4px; }
 .ad h3 { font: 700 24px/1.1 H; margin: 0 0 4px; }
 .ad .id { font-size: 13px; color: #777; margin-bottom: 12px; }
 .f { border-top: 1px solid #eee; padding: 10px 0; }
 .fl { display: flex; justify-content: space-between; align-items: center; font: 600 12px B; letter-spacing: .1em; text-transform: uppercase; color: #777; }
-.fv { white-space: pre-wrap; margin-top: 4px; }
+.fv { white-space: pre-wrap; margin-top: 4px; overflow-wrap: anywhere; }
 .fv.big { font-size: 15px; }
 button { font: 600 13px B; border: 0; background: #232420; color: #fff; border-radius: 999px; padding: 6px 14px; cursor: pointer; }
 button.ok { background: #bcd583; color: #232420; }
 .note { background: #fff8d6; border: 1px solid #ecdf9b; border-radius: 14px; padding: 14px 18px; margin-top: 24px; max-width: 820px; }
-@media (max-width: 860px) { .ad { grid-template-columns: 1fr 1fr; } .ad > div:last-child { grid-column: 1 / -1; } }
+.bar { position: sticky; top: 0; z-index: 5; margin: 24px -24px 0; padding: 12px 24px; background: rgba(243,243,238,.94); backdrop-filter: blur(8px); border-bottom: 1px solid #e3e3dc; font-size: 15px; }
+.bar b { font: 700 20px H; }
+#bar-st { color: #a33; margin-left: 8px; }
+.ad.is-ok { border: 2px solid #bcd583; box-shadow: 0 0 0 4px rgba(188,213,131,.25); }
+.ad.is-fix { border: 2px solid #f0a35e; box-shadow: 0 0 0 4px rgba(240,163,94,.18); }
+.rev { grid-column: 1 / -1; border-top: 1px solid #eee; padding-top: 14px; }
+.rb { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; }
+.rb button { font-size: 14px; padding: 9px 18px; background: #fff; color: #232420; border: 2px solid #232420; }
+.rb button.go.on { background: #bcd583; border-color: #bcd583; }
+.rb button.fx.on { background: #f0a35e; border-color: #f0a35e; }
+.st { font-size: 13px; color: #777; margin-left: 6px; }
+.st.err { color: #a33; }
+.rev textarea { display: block; width: 100%; box-sizing: border-box; margin-top: 10px; font: 500 15px/1.45 B; color: #232420; padding: 10px 14px; border: 1px solid #d9d9d1; border-radius: 12px; background: #fafaf7; resize: vertical; }
+.rev textarea:focus { outline: 2px solid #bcd583; border-color: #bcd583; background: #fff; }
+@media (max-width: 860px) { .ad { grid-template-columns: 1fr 1fr; } .ad > div:nth-child(3) { grid-column: 1 / -1; } }
 </style>
 <div class="wrap">
 <h1>PTG · Meta-advertenties</h1>
@@ -39,6 +53,7 @@ button.ok { background: #bcd583; color: #232420; }
 <li>Bij de advertentie: <b>Afbeelding</b> → upload het feedbeeld, en bij <b>Stories en Reels</b> het storybeeld.</li>
 <li>Plak <b>Primaire tekst</b>, <b>Kop</b>, <b>Beschrijving</b> en de <b>Website-URL</b>. Kies de knop <b>Meer informatie</b>.</li>
 </ol>
+<div class="bar"><b id="cnt-ok">0</b> goedgekeurd · <b id="cnt-fix">0</b> aan te passen · <b id="cnt-open">0</b> nog te bekijken <span id="bar-st"></span></div>
 <p class="note"><b>Let op:</b> de Facebook-pagina van PTG moet eerst aan je advertentieaccount gekoppeld zijn, anders kun je niet publiceren. Op de website staan nog geen algemene voorwaarden; de ads verwijzen er wel naar met een *.</p>
 <h2>Doelgroep-ads → scan op maat</h2>
 <div class="meta"><span>Nu starten, mag blijven lopen</span><span>11 ads</span><span>Map: meta/1-doelgroep</span></div>
@@ -52,7 +67,10 @@ button.ok { background: #bcd583; color: #232420; }
 Doe de gratis scan van 2 minuten: 7 korte vragen en je krijgt meteen je persoonlijk rapport. Daarna kies je een moment voor je gratis intake en gratis les bij PTG-Center in Roeselare.">Kopieer</button></div><div class="fv big">Werk, kids, afspraken… en jezelf zet je onderaan het lijstje? Vaak ligt het niet aan het aantal uren, maar aan de plek in je week.
 
 Doe de gratis scan van 2 minuten: 7 korte vragen en je krijgt meteen je persoonlijk rapport. Daarna kies je een moment voor je gratis intake en gratis les bij PTG-Center in Roeselare.</div></div><div class="f"><div class="fl"><span>Kop</span><button data-c="Geen tijd voor jezelf? Doe de scan">Kopieer</button></div><div class="fv">Geen tijd voor jezelf? Doe de scan</div></div><div class="f"><div class="fl"><span>Beschrijving</span><button data-c="Gratis scan · 2 minuten">Kopieer</button></div><div class="fv">Gratis scan · 2 minuten</div></div><div class="f"><div class="fl"><span>Knop</span><button data-c="Meer informatie">Kopieer</button></div><div class="fv">Meer informatie</div></div><div class="f"><div class="fl"><span>Website-URL</span><button data-c="https://www.ptg-center.be/check/?profiel=tijd&amp;utm_source=meta&amp;utm_medium=paid&amp;utm_campaign=doelgroep&amp;utm_content=t01-tijd">Kopieer</button></div><div class="fv">https://www.ptg-center.be/check/?profiel=tijd&amp;utm_source=meta&amp;utm_medium=paid&amp;utm_campaign=doelgroep&amp;utm_content=t01-tijd</div></div><div class="f"><div class="fl"><span>Doelgroep (voorstel)</span><button data-c="Roeselare + 15 km · 25–55 jaar">Kopieer</button></div><div class="fv">Roeselare + 15 km · 25–55 jaar</div></div>
-</div></div><div class="ad">
+</div>
+<div class="rev" data-ad="t01-tijd"><div class="rb"><button type="button" class="go" data-s="ok">✓ Goedkeuren</button><button type="button" class="fx" data-s="fix">✎ Aanpassen</button><span class="st"></span></div>
+<textarea rows="2" maxlength="1000" placeholder="Feedback op deze ad: beeld, tekst, link… (wordt vanzelf bewaard)"></textarea></div>
+</div><div class="ad">
 <div><a href="1-doelgroep/t02-afvallen-feed.jpg"><img src="1-doelgroep/t02-afvallen-feed.jpg" alt=""></a><div class="cap">Feed · t02-afvallen-feed.jpg</div></div>
 <div><a href="1-doelgroep/t02-afvallen-story.jpg"><img src="1-doelgroep/t02-afvallen-story.jpg" alt=""></a><div class="cap">Story/Reels · t02-afvallen-story.jpg</div></div>
 <div><h3>Afvallen</h3><div class="id">Afvallen, maar dan blijvend.</div>
@@ -61,7 +79,10 @@ Doe de gratis scan van 2 minuten: 7 korte vragen en je krijgt meteen je persoonl
 Doe de gratis scan van 2 minuten: 7 korte vragen en je krijgt meteen je persoonlijk rapport. Daarna kies je een moment voor je gratis intake en gratis les bij PTG-Center in Roeselare.">Kopieer</button></div><div class="fv big">Crashdieet, shakes, elke maandag opnieuw beginnen… Blijvend afvallen lukt zelden met nog meer wilskracht. Wel met een plan dat in je leven past.
 
 Doe de gratis scan van 2 minuten: 7 korte vragen en je krijgt meteen je persoonlijk rapport. Daarna kies je een moment voor je gratis intake en gratis les bij PTG-Center in Roeselare.</div></div><div class="f"><div class="fl"><span>Kop</span><button data-c="Afvallen met een plan dat blijft">Kopieer</button></div><div class="fv">Afvallen met een plan dat blijft</div></div><div class="f"><div class="fl"><span>Beschrijving</span><button data-c="Gratis scan · 2 minuten">Kopieer</button></div><div class="fv">Gratis scan · 2 minuten</div></div><div class="f"><div class="fl"><span>Knop</span><button data-c="Meer informatie">Kopieer</button></div><div class="fv">Meer informatie</div></div><div class="f"><div class="fl"><span>Website-URL</span><button data-c="https://www.ptg-center.be/check/?profiel=afvallen&amp;utm_source=meta&amp;utm_medium=paid&amp;utm_campaign=doelgroep&amp;utm_content=t02-afvallen">Kopieer</button></div><div class="fv">https://www.ptg-center.be/check/?profiel=afvallen&amp;utm_source=meta&amp;utm_medium=paid&amp;utm_campaign=doelgroep&amp;utm_content=t02-afvallen</div></div><div class="f"><div class="fl"><span>Doelgroep (voorstel)</span><button data-c="Roeselare + 15 km · 18+ verplicht bij afvallen (regel van Meta) · 25–60 jaar">Kopieer</button></div><div class="fv">Roeselare + 15 km · 18+ verplicht bij afvallen (regel van Meta) · 25–60 jaar</div></div>
-</div></div><div class="ad">
+</div>
+<div class="rev" data-ad="t02-afvallen"><div class="rb"><button type="button" class="go" data-s="ok">✓ Goedkeuren</button><button type="button" class="fx" data-s="fix">✎ Aanpassen</button><span class="st"></span></div>
+<textarea rows="2" maxlength="1000" placeholder="Feedback op deze ad: beeld, tekst, link… (wordt vanzelf bewaard)"></textarea></div>
+</div><div class="ad">
 <div><a href="1-doelgroep/t03-lichaam-feed.jpg"><img src="1-doelgroep/t03-lichaam-feed.jpg" alt=""></a><div class="cap">Feed · t03-lichaam-feed.jpg</div></div>
 <div><a href="1-doelgroep/t03-lichaam-story.jpg"><img src="1-doelgroep/t03-lichaam-story.jpg" alt=""></a><div class="cap">Story/Reels · t03-lichaam-story.jpg</div></div>
 <div><h3>Hele dag op een stoel</h3><div class="id">Hele dag op een stoel?</div>
@@ -70,7 +91,10 @@ Doe de gratis scan van 2 minuten: 7 korte vragen en je krijgt meteen je persoonl
 Doe de gratis scan van 2 minuten: 7 korte vragen en je krijgt meteen je persoonlijk rapport. Daarna kies je een moment voor je gratis intake en gratis les bij PTG-Center in Roeselare.">Kopieer</button></div><div class="fv big">Aan je bureau, in de auto, in de zetel… Wie de hele dag zit, merkt dat vroeg of laat. Met gerichte training word je opnieuw sterker en energieker.
 
 Doe de gratis scan van 2 minuten: 7 korte vragen en je krijgt meteen je persoonlijk rapport. Daarna kies je een moment voor je gratis intake en gratis les bij PTG-Center in Roeselare.</div></div><div class="f"><div class="fl"><span>Kop</span><button data-c="Hele dag op een stoel? Doe de scan">Kopieer</button></div><div class="fv">Hele dag op een stoel? Doe de scan</div></div><div class="f"><div class="fl"><span>Beschrijving</span><button data-c="Gratis scan · 2 minuten">Kopieer</button></div><div class="fv">Gratis scan · 2 minuten</div></div><div class="f"><div class="fl"><span>Knop</span><button data-c="Meer informatie">Kopieer</button></div><div class="fv">Meer informatie</div></div><div class="f"><div class="fl"><span>Website-URL</span><button data-c="https://www.ptg-center.be/check/?profiel=lichaam&amp;utm_source=meta&amp;utm_medium=paid&amp;utm_campaign=doelgroep&amp;utm_content=t03-lichaam">Kopieer</button></div><div class="fv">https://www.ptg-center.be/check/?profiel=lichaam&amp;utm_source=meta&amp;utm_medium=paid&amp;utm_campaign=doelgroep&amp;utm_content=t03-lichaam</div></div><div class="f"><div class="fl"><span>Doelgroep (voorstel)</span><button data-c="Roeselare + 15 km · 25–60 jaar">Kopieer</button></div><div class="fv">Roeselare + 15 km · 25–60 jaar</div></div>
-</div></div><div class="ad">
+</div>
+<div class="rev" data-ad="t03-lichaam"><div class="rb"><button type="button" class="go" data-s="ok">✓ Goedkeuren</button><button type="button" class="fx" data-s="fix">✎ Aanpassen</button><span class="st"></span></div>
+<textarea rows="2" maxlength="1000" placeholder="Feedback op deze ad: beeld, tekst, link… (wordt vanzelf bewaard)"></textarea></div>
+</div><div class="ad">
 <div><a href="1-doelgroep/t04-uitstel-feed.jpg"><img src="1-doelgroep/t04-uitstel-feed.jpg" alt=""></a><div class="cap">Feed · t04-uitstel-feed.jpg</div></div>
 <div><a href="1-doelgroep/t04-uitstel-story.jpg"><img src="1-doelgroep/t04-uitstel-story.jpg" alt=""></a><div class="cap">Story/Reels · t04-uitstel-story.jpg</div></div>
 <div><h3>Waar begin je</h3><div class="id">Geen idee waar te beginnen?</div>
@@ -79,7 +103,10 @@ Doe de gratis scan van 2 minuten: 7 korte vragen en je krijgt meteen je persoonl
 Doe de gratis scan van 2 minuten: 7 korte vragen en je krijgt meteen je persoonlijk rapport. Daarna kies je een moment voor je gratis intake en gratis les bij PTG-Center in Roeselare.">Kopieer</button></div><div class="fv big">Je weet dat je iets moet veranderen, maar waar begin je? Geen zorgen: zeven korte vragen en je weet waar te starten.
 
 Doe de gratis scan van 2 minuten: 7 korte vragen en je krijgt meteen je persoonlijk rapport. Daarna kies je een moment voor je gratis intake en gratis les bij PTG-Center in Roeselare.</div></div><div class="f"><div class="fl"><span>Kop</span><button data-c="Geen idee waar te beginnen?">Kopieer</button></div><div class="fv">Geen idee waar te beginnen?</div></div><div class="f"><div class="fl"><span>Beschrijving</span><button data-c="Gratis scan · 2 minuten">Kopieer</button></div><div class="fv">Gratis scan · 2 minuten</div></div><div class="f"><div class="fl"><span>Knop</span><button data-c="Meer informatie">Kopieer</button></div><div class="fv">Meer informatie</div></div><div class="f"><div class="fl"><span>Website-URL</span><button data-c="https://www.ptg-center.be/check/?profiel=uitstel&amp;utm_source=meta&amp;utm_medium=paid&amp;utm_campaign=doelgroep&amp;utm_content=t04-uitstel">Kopieer</button></div><div class="fv">https://www.ptg-center.be/check/?profiel=uitstel&amp;utm_source=meta&amp;utm_medium=paid&amp;utm_campaign=doelgroep&amp;utm_content=t04-uitstel</div></div><div class="f"><div class="fl"><span>Doelgroep (voorstel)</span><button data-c="Roeselare + 15 km · 25–55 jaar">Kopieer</button></div><div class="fv">Roeselare + 15 km · 25–55 jaar</div></div>
-</div></div><div class="ad">
+</div>
+<div class="rev" data-ad="t04-uitstel"><div class="rb"><button type="button" class="go" data-s="ok">✓ Goedkeuren</button><button type="button" class="fx" data-s="fix">✎ Aanpassen</button><span class="st"></span></div>
+<textarea rows="2" maxlength="1000" placeholder="Feedback op deze ad: beeld, tekst, link… (wordt vanzelf bewaard)"></textarea></div>
+</div><div class="ad">
 <div><a href="1-doelgroep/t05-resultaat-feed.jpg"><img src="1-doelgroep/t05-resultaat-feed.jpg" alt=""></a><div class="cap">Feed · t05-resultaat-feed.jpg</div></div>
 <div><a href="1-doelgroep/t05-resultaat-story.jpg"><img src="1-doelgroep/t05-resultaat-story.jpg" alt=""></a><div class="cap">Story/Reels · t05-resultaat-story.jpg</div></div>
 <div><h3>Weinig resultaat</h3><div class="id">Je sport, maar ziet weinig resultaat?</div>
@@ -88,7 +115,10 @@ Doe de gratis scan van 2 minuten: 7 korte vragen en je krijgt meteen je persoonl
 Doe de gratis scan van 2 minuten: 7 korte vragen en je krijgt meteen je persoonlijk rapport. Daarna kies je een moment voor je gratis intake en gratis les bij PTG-Center in Roeselare.">Kopieer</button></div><div class="fv big">Je traint, je doet je best, maar je ziet weinig verschil? Dan zit het meestal in de opbouw, niet in je inzet.
 
 Doe de gratis scan van 2 minuten: 7 korte vragen en je krijgt meteen je persoonlijk rapport. Daarna kies je een moment voor je gratis intake en gratis les bij PTG-Center in Roeselare.</div></div><div class="f"><div class="fl"><span>Kop</span><button data-c="Meer resultaat uit je training">Kopieer</button></div><div class="fv">Meer resultaat uit je training</div></div><div class="f"><div class="fl"><span>Beschrijving</span><button data-c="Gratis scan · 2 minuten">Kopieer</button></div><div class="fv">Gratis scan · 2 minuten</div></div><div class="f"><div class="fl"><span>Knop</span><button data-c="Meer informatie">Kopieer</button></div><div class="fv">Meer informatie</div></div><div class="f"><div class="fl"><span>Website-URL</span><button data-c="https://www.ptg-center.be/check/?profiel=resultaat&amp;utm_source=meta&amp;utm_medium=paid&amp;utm_campaign=doelgroep&amp;utm_content=t05-resultaat">Kopieer</button></div><div class="fv">https://www.ptg-center.be/check/?profiel=resultaat&amp;utm_source=meta&amp;utm_medium=paid&amp;utm_campaign=doelgroep&amp;utm_content=t05-resultaat</div></div><div class="f"><div class="fl"><span>Doelgroep (voorstel)</span><button data-c="Roeselare + 15 km · 20–50 jaar · interesse fitness">Kopieer</button></div><div class="fv">Roeselare + 15 km · 20–50 jaar · interesse fitness</div></div>
-</div></div><div class="ad">
+</div>
+<div class="rev" data-ad="t05-resultaat"><div class="rb"><button type="button" class="go" data-s="ok">✓ Goedkeuren</button><button type="button" class="fx" data-s="fix">✎ Aanpassen</button><span class="st"></span></div>
+<textarea rows="2" maxlength="1000" placeholder="Feedback op deze ad: beeld, tekst, link… (wordt vanzelf bewaard)"></textarea></div>
+</div><div class="ad">
 <div><a href="1-doelgroep/t06-ondernemer-feed.jpg"><img src="1-doelgroep/t06-ondernemer-feed.jpg" alt=""></a><div class="cap">Feed · t06-ondernemer-feed.jpg</div></div>
 <div><a href="1-doelgroep/t06-ondernemer-story.jpg"><img src="1-doelgroep/t06-ondernemer-story.jpg" alt=""></a><div class="cap">Story/Reels · t06-ondernemer-story.jpg</div></div>
 <div><h3>Ondernemer</h3><div class="id">Ondernemer zonder tijd?</div>
@@ -97,7 +127,10 @@ Doe de gratis scan van 2 minuten: 7 korte vragen en je krijgt meteen je persoonl
 Doe de gratis scan van 2 minuten: 7 korte vragen en je krijgt meteen je persoonlijk rapport. Daarna kies je een moment voor je gratis intake en gratis les bij PTG-Center in Roeselare.">Kopieer</button></div><div class="fv big">Klanten, mails, lunch overgeslagen… en jijzelf komt pas om 20u aan de beurt. PTG-Center is open van 6u tot 22u, op zaterdag van 7u tot 14u. Er is dus altijd een uur dat past.
 
 Doe de gratis scan van 2 minuten: 7 korte vragen en je krijgt meteen je persoonlijk rapport. Daarna kies je een moment voor je gratis intake en gratis les bij PTG-Center in Roeselare.</div></div><div class="f"><div class="fl"><span>Kop</span><button data-c="Ondernemer zonder tijd?">Kopieer</button></div><div class="fv">Ondernemer zonder tijd?</div></div><div class="f"><div class="fl"><span>Beschrijving</span><button data-c="Gratis scan · 2 minuten">Kopieer</button></div><div class="fv">Gratis scan · 2 minuten</div></div><div class="f"><div class="fl"><span>Knop</span><button data-c="Meer informatie">Kopieer</button></div><div class="fv">Meer informatie</div></div><div class="f"><div class="fl"><span>Website-URL</span><button data-c="https://www.ptg-center.be/check/?profiel=ondernemer&amp;utm_source=meta&amp;utm_medium=paid&amp;utm_campaign=doelgroep&amp;utm_content=t06-ondernemer">Kopieer</button></div><div class="fv">https://www.ptg-center.be/check/?profiel=ondernemer&amp;utm_source=meta&amp;utm_medium=paid&amp;utm_campaign=doelgroep&amp;utm_content=t06-ondernemer</div></div><div class="f"><div class="fl"><span>Doelgroep (voorstel)</span><button data-c="Roeselare + 20 km · 28–60 jaar · interesse ondernemerschap of kleine onderneming">Kopieer</button></div><div class="fv">Roeselare + 20 km · 28–60 jaar · interesse ondernemerschap of kleine onderneming</div></div>
-</div></div><div class="ad">
+</div>
+<div class="rev" data-ad="t06-ondernemer"><div class="rb"><button type="button" class="go" data-s="ok">✓ Goedkeuren</button><button type="button" class="fx" data-s="fix">✎ Aanpassen</button><span class="st"></span></div>
+<textarea rows="2" maxlength="1000" placeholder="Feedback op deze ad: beeld, tekst, link… (wordt vanzelf bewaard)"></textarea></div>
+</div><div class="ad">
 <div><a href="1-doelgroep/t07-ouder-feed.jpg"><img src="1-doelgroep/t07-ouder-feed.jpg" alt=""></a><div class="cap">Feed · t07-ouder-feed.jpg</div></div>
 <div><a href="1-doelgroep/t07-ouder-story.jpg"><img src="1-doelgroep/t07-ouder-story.jpg" alt=""></a><div class="cap">Story/Reels · t07-ouder-story.jpg</div></div>
 <div><h3>Werk + gezin</h3><div class="id">Iedereen eerst. En jij?</div>
@@ -106,7 +139,10 @@ Doe de gratis scan van 2 minuten: 7 korte vragen en je krijgt meteen je persoonl
 Doe de gratis scan van 2 minuten: 7 korte vragen en je krijgt meteen je persoonlijk rapport. Daarna kies je een moment voor je gratis intake en gratis les bij PTG-Center in Roeselare.">Kopieer</button></div><div class="fv big">Boterhammen gesmeerd, zwemzak mee, huiswerk nagekeken. En tijd voor jezelf? Die schiet er telkens bij in.
 
 Doe de gratis scan van 2 minuten: 7 korte vragen en je krijgt meteen je persoonlijk rapport. Daarna kies je een moment voor je gratis intake en gratis les bij PTG-Center in Roeselare.</div></div><div class="f"><div class="fl"><span>Kop</span><button data-c="Iedereen eerst. En jij?">Kopieer</button></div><div class="fv">Iedereen eerst. En jij?</div></div><div class="f"><div class="fl"><span>Beschrijving</span><button data-c="Gratis scan · 2 minuten">Kopieer</button></div><div class="fv">Gratis scan · 2 minuten</div></div><div class="f"><div class="fl"><span>Knop</span><button data-c="Meer informatie">Kopieer</button></div><div class="fv">Meer informatie</div></div><div class="f"><div class="fl"><span>Website-URL</span><button data-c="https://www.ptg-center.be/check/?profiel=ouder&amp;utm_source=meta&amp;utm_medium=paid&amp;utm_campaign=doelgroep&amp;utm_content=t07-ouder">Kopieer</button></div><div class="fv">https://www.ptg-center.be/check/?profiel=ouder&amp;utm_source=meta&amp;utm_medium=paid&amp;utm_campaign=doelgroep&amp;utm_content=t07-ouder</div></div><div class="f"><div class="fl"><span>Doelgroep (voorstel)</span><button data-c="Roeselare + 15 km · 28–50 jaar">Kopieer</button></div><div class="fv">Roeselare + 15 km · 28–50 jaar</div></div>
-</div></div><div class="ad">
+</div>
+<div class="rev" data-ad="t07-ouder"><div class="rb"><button type="button" class="go" data-s="ok">✓ Goedkeuren</button><button type="button" class="fx" data-s="fix">✎ Aanpassen</button><span class="st"></span></div>
+<textarea rows="2" maxlength="1000" placeholder="Feedback op deze ad: beeld, tekst, link… (wordt vanzelf bewaard)"></textarea></div>
+</div><div class="ad">
 <div><a href="1-doelgroep/t08-herstart-feed.jpg"><img src="1-doelgroep/t08-herstart-feed.jpg" alt=""></a><div class="cap">Feed · t08-herstart-feed.jpg</div></div>
 <div><a href="1-doelgroep/t08-herstart-story.jpg"><img src="1-doelgroep/t08-herstart-story.jpg" alt=""></a><div class="cap">Story/Reels · t08-herstart-story.jpg</div></div>
 <div><h3>Terug beginnen</h3><div class="id">Al lang niet meer gesport?</div>
@@ -115,7 +151,10 @@ Doe de gratis scan van 2 minuten: 7 korte vragen en je krijgt meteen je persoonl
 Doe de gratis scan van 2 minuten: 7 korte vragen en je krijgt meteen je persoonlijk rapport. Daarna kies je een moment voor je gratis intake en gratis les bij PTG-Center in Roeselare.">Kopieer</button></div><div class="fv big">Al een tijd niet meer gesport, en de drempel wordt alleen maar hoger? De eerste stap is de moeilijkste. Die zetten we samen, op jouw tempo.
 
 Doe de gratis scan van 2 minuten: 7 korte vragen en je krijgt meteen je persoonlijk rapport. Daarna kies je een moment voor je gratis intake en gratis les bij PTG-Center in Roeselare.</div></div><div class="f"><div class="fl"><span>Kop</span><button data-c="Terug beginnen? Samen gaat het makkelijker">Kopieer</button></div><div class="fv">Terug beginnen? Samen gaat het makkelijker</div></div><div class="f"><div class="fl"><span>Beschrijving</span><button data-c="Gratis scan · 2 minuten">Kopieer</button></div><div class="fv">Gratis scan · 2 minuten</div></div><div class="f"><div class="fl"><span>Knop</span><button data-c="Meer informatie">Kopieer</button></div><div class="fv">Meer informatie</div></div><div class="f"><div class="fl"><span>Website-URL</span><button data-c="https://www.ptg-center.be/check/?profiel=herstart&amp;utm_source=meta&amp;utm_medium=paid&amp;utm_campaign=doelgroep&amp;utm_content=t08-herstart">Kopieer</button></div><div class="fv">https://www.ptg-center.be/check/?profiel=herstart&amp;utm_source=meta&amp;utm_medium=paid&amp;utm_campaign=doelgroep&amp;utm_content=t08-herstart</div></div><div class="f"><div class="fl"><span>Doelgroep (voorstel)</span><button data-c="Roeselare + 15 km · 25–60 jaar">Kopieer</button></div><div class="fv">Roeselare + 15 km · 25–60 jaar</div></div>
-</div></div><div class="ad">
+</div>
+<div class="rev" data-ad="t08-herstart"><div class="rb"><button type="button" class="go" data-s="ok">✓ Goedkeuren</button><button type="button" class="fx" data-s="fix">✎ Aanpassen</button><span class="st"></span></div>
+<textarea rows="2" maxlength="1000" placeholder="Feedback op deze ad: beeld, tekst, link… (wordt vanzelf bewaard)"></textarea></div>
+</div><div class="ad">
 <div><a href="1-doelgroep/t09-vijftig-feed.jpg"><img src="1-doelgroep/t09-vijftig-feed.jpg" alt=""></a><div class="cap">Feed · t09-vijftig-feed.jpg</div></div>
 <div><a href="1-doelgroep/t09-vijftig-story.jpg"><img src="1-doelgroep/t09-vijftig-story.jpg" alt=""></a><div class="cap">Story/Reels · t09-vijftig-story.jpg</div></div>
 <div><h3>Sterk na 50</h3><div class="id">Sterk en soepel, ook na 50.</div>
@@ -124,7 +163,10 @@ Doe de gratis scan van 2 minuten: 7 korte vragen en je krijgt meteen je persoonl
 Doe de gratis scan van 2 minuten: 7 korte vragen en je krijgt meteen je persoonlijk rapport. Daarna kies je een moment voor je gratis intake en gratis les bij PTG-Center in Roeselare.">Kopieer</button></div><div class="fv big">Sterk en soepel blijven, zonder je lijf te forceren. Met oefeningen op maat en een coach die meekijkt, bouw je kracht op die je elke dag gebruikt.
 
 Doe de gratis scan van 2 minuten: 7 korte vragen en je krijgt meteen je persoonlijk rapport. Daarna kies je een moment voor je gratis intake en gratis les bij PTG-Center in Roeselare.</div></div><div class="f"><div class="fl"><span>Kop</span><button data-c="Sterk en soepel, ook na 50">Kopieer</button></div><div class="fv">Sterk en soepel, ook na 50</div></div><div class="f"><div class="fl"><span>Beschrijving</span><button data-c="Gratis scan · 2 minuten">Kopieer</button></div><div class="fv">Gratis scan · 2 minuten</div></div><div class="f"><div class="fl"><span>Knop</span><button data-c="Meer informatie">Kopieer</button></div><div class="fv">Meer informatie</div></div><div class="f"><div class="fl"><span>Website-URL</span><button data-c="https://www.ptg-center.be/check/?profiel=vijftig&amp;utm_source=meta&amp;utm_medium=paid&amp;utm_campaign=doelgroep&amp;utm_content=t09-vijftig">Kopieer</button></div><div class="fv">https://www.ptg-center.be/check/?profiel=vijftig&amp;utm_source=meta&amp;utm_medium=paid&amp;utm_campaign=doelgroep&amp;utm_content=t09-vijftig</div></div><div class="f"><div class="fl"><span>Doelgroep (voorstel)</span><button data-c="Roeselare + 15 km · 50–70 jaar">Kopieer</button></div><div class="fv">Roeselare + 15 km · 50–70 jaar</div></div>
-</div></div><div class="ad">
+</div>
+<div class="rev" data-ad="t09-vijftig"><div class="rb"><button type="button" class="go" data-s="ok">✓ Goedkeuren</button><button type="button" class="fx" data-s="fix">✎ Aanpassen</button><span class="st"></span></div>
+<textarea rows="2" maxlength="1000" placeholder="Feedback op deze ad: beeld, tekst, link… (wordt vanzelf bewaard)"></textarea></div>
+</div><div class="ad">
 <div><a href="1-doelgroep/t10-postnataal-feed.jpg"><img src="1-doelgroep/t10-postnataal-feed.jpg" alt=""></a><div class="cap">Feed · t10-postnataal-feed.jpg</div></div>
 <div><a href="1-doelgroep/t10-postnataal-story.jpg"><img src="1-doelgroep/t10-postnataal-story.jpg" alt=""></a><div class="cap">Story/Reels · t10-postnataal-story.jpg</div></div>
 <div><h3>Na de bevalling</h3><div class="id">Na de bevalling rustig terug sterk.</div>
@@ -133,7 +175,10 @@ Doe de gratis scan van 2 minuten: 7 korte vragen en je krijgt meteen je persoonl
 Doe de gratis scan van 2 minuten: 7 korte vragen en je krijgt meteen je persoonlijk rapport. Daarna kies je een moment voor je gratis intake en gratis les bij PTG-Center in Roeselare.">Kopieer</button></div><div class="fv big">Na de bevalling rustig en juist terug opbouwen, op je eigen tempo. Met oefeningen op maat, en altijd in overleg met je gynaecoloog of vroedvrouw.
 
 Doe de gratis scan van 2 minuten: 7 korte vragen en je krijgt meteen je persoonlijk rapport. Daarna kies je een moment voor je gratis intake en gratis les bij PTG-Center in Roeselare.</div></div><div class="f"><div class="fl"><span>Kop</span><button data-c="Na de bevalling rustig terug sterk">Kopieer</button></div><div class="fv">Na de bevalling rustig terug sterk</div></div><div class="f"><div class="fl"><span>Beschrijving</span><button data-c="Gratis scan · 2 minuten">Kopieer</button></div><div class="fv">Gratis scan · 2 minuten</div></div><div class="f"><div class="fl"><span>Knop</span><button data-c="Meer informatie">Kopieer</button></div><div class="fv">Meer informatie</div></div><div class="f"><div class="fl"><span>Website-URL</span><button data-c="https://www.ptg-center.be/check/?profiel=postnataal&amp;utm_source=meta&amp;utm_medium=paid&amp;utm_campaign=doelgroep&amp;utm_content=t10-postnataal">Kopieer</button></div><div class="fv">https://www.ptg-center.be/check/?profiel=postnataal&amp;utm_source=meta&amp;utm_medium=paid&amp;utm_campaign=doelgroep&amp;utm_content=t10-postnataal</div></div><div class="f"><div class="fl"><span>Doelgroep (voorstel)</span><button data-c="Roeselare + 20 km · vrouwen 25–42 jaar">Kopieer</button></div><div class="fv">Roeselare + 20 km · vrouwen 25–42 jaar</div></div>
-</div></div><div class="ad">
+</div>
+<div class="rev" data-ad="t10-postnataal"><div class="rb"><button type="button" class="go" data-s="ok">✓ Goedkeuren</button><button type="button" class="fx" data-s="fix">✎ Aanpassen</button><span class="st"></span></div>
+<textarea rows="2" maxlength="1000" placeholder="Feedback op deze ad: beeld, tekst, link… (wordt vanzelf bewaard)"></textarea></div>
+</div><div class="ad">
 <div><a href="1-doelgroep/t11-doel-feed.jpg"><img src="1-doelgroep/t11-doel-feed.jpg" alt=""></a><div class="cap">Feed · t11-doel-feed.jpg</div></div>
 <div><a href="1-doelgroep/t11-doel-story.jpg"><img src="1-doelgroep/t11-doel-story.jpg" alt=""></a><div class="cap">Story/Reels · t11-doel-story.jpg</div></div>
 <div><h3>HYROX / sportief doel</h3><div class="id">HYROX op de planning?</div>
@@ -142,7 +187,10 @@ Doe de gratis scan van 2 minuten: 7 korte vragen en je krijgt meteen je persoonl
 Doe de gratis scan van 2 minuten: 7 korte vragen en je krijgt meteen je persoonlijk rapport. Daarna kies je een moment voor je gratis intake en gratis les bij PTG-Center in Roeselare.">Kopieer</button></div><div class="fv big">HYROX, een loopwedstrijd of een ander sportief doel? Een plan op je zwakke punten maakt het verschil. Train met een Official HYROX Performance Coach in Roeselare.
 
 Doe de gratis scan van 2 minuten: 7 korte vragen en je krijgt meteen je persoonlijk rapport. Daarna kies je een moment voor je gratis intake en gratis les bij PTG-Center in Roeselare.</div></div><div class="f"><div class="fl"><span>Kop</span><button data-c="Sportief doel? Train met een plan">Kopieer</button></div><div class="fv">Sportief doel? Train met een plan</div></div><div class="f"><div class="fl"><span>Beschrijving</span><button data-c="Gratis scan · 2 minuten">Kopieer</button></div><div class="fv">Gratis scan · 2 minuten</div></div><div class="f"><div class="fl"><span>Knop</span><button data-c="Meer informatie">Kopieer</button></div><div class="fv">Meer informatie</div></div><div class="f"><div class="fl"><span>Website-URL</span><button data-c="https://www.ptg-center.be/check/?profiel=doel&amp;utm_source=meta&amp;utm_medium=paid&amp;utm_campaign=doelgroep&amp;utm_content=t11-doel">Kopieer</button></div><div class="fv">https://www.ptg-center.be/check/?profiel=doel&amp;utm_source=meta&amp;utm_medium=paid&amp;utm_campaign=doelgroep&amp;utm_content=t11-doel</div></div><div class="f"><div class="fl"><span>Doelgroep (voorstel)</span><button data-c="Roeselare + 25 km · 20–50 jaar · interesse HYROX, CrossFit, hardlopen">Kopieer</button></div><div class="fv">Roeselare + 25 km · 20–50 jaar · interesse HYROX, CrossFit, hardlopen</div></div>
-</div></div><h2>Eindejaarsactie t.e.m. 1 januari: tot 5 beurten gratis</h2>
+</div>
+<div class="rev" data-ad="t11-doel"><div class="rb"><button type="button" class="go" data-s="ok">✓ Goedkeuren</button><button type="button" class="fx" data-s="fix">✎ Aanpassen</button><span class="st"></span></div>
+<textarea rows="2" maxlength="1000" placeholder="Feedback op deze ad: beeld, tekst, link… (wordt vanzelf bewaard)"></textarea></div>
+</div><h2>Eindejaarsactie t.e.m. 1 januari: tot 5 beurten gratis</h2>
 <div class="meta"><span>Nu t.e.m. 1 januari 2027, daarna uitzetten</span><span>4 ads</span><span>Map: meta/2-actie-tot-1-jan</span></div>
 <p class="how">Eén campagne 'PTG · Eindejaarsactie', doel Verkeer. Twee advertentiesets: Duo &amp; trio en 1 op 1. Zet een einddatum op 1 januari 2027.</p>
 <div class="ad">
@@ -158,7 +206,10 @@ Eindejaarsactie t.e.m. 1 januari: tot 5 beurten gratis*.
 Eindejaarsactie t.e.m. 1 januari: tot 5 beurten gratis*.
 
 *Neem 15, 20 of 25 beurten en krijg er 2, 3 of 5 gratis bij. Hoeveel je er krijgt, hangt af van je pakket. Actie t.e.m. 1 januari 2027. Algemene voorwaarden van toepassing.</div></div><div class="f"><div class="fl"><span>Kop</span><button data-c="Duo &amp; trio: tot 5 beurten gratis*">Kopieer</button></div><div class="fv">Duo &amp; trio: tot 5 beurten gratis*</div></div><div class="f"><div class="fl"><span>Beschrijving</span><button data-c="T.e.m. 1 januari 2027">Kopieer</button></div><div class="fv">T.e.m. 1 januari 2027</div></div><div class="f"><div class="fl"><span>Knop</span><button data-c="Meer informatie">Kopieer</button></div><div class="fv">Meer informatie</div></div><div class="f"><div class="fl"><span>Website-URL</span><button data-c="https://www.ptg-center.be/check/?utm_source=meta&amp;utm_medium=paid&amp;utm_campaign=actie-eindejaar&amp;utm_content=a1-duo-deel">Kopieer</button></div><div class="fv">https://www.ptg-center.be/check/?utm_source=meta&amp;utm_medium=paid&amp;utm_campaign=actie-eindejaar&amp;utm_content=a1-duo-deel</div></div><div class="f"><div class="fl"><span>Doelgroep (voorstel)</span><button data-c="Roeselare + 15 km · 22–55 jaar">Kopieer</button></div><div class="fv">Roeselare + 15 km · 22–55 jaar</div></div>
-</div></div><div class="ad">
+</div>
+<div class="rev" data-ad="a1-duo-deel"><div class="rb"><button type="button" class="go" data-s="ok">✓ Goedkeuren</button><button type="button" class="fx" data-s="fix">✎ Aanpassen</button><span class="st"></span></div>
+<textarea rows="2" maxlength="1000" placeholder="Feedback op deze ad: beeld, tekst, link… (wordt vanzelf bewaard)"></textarea></div>
+</div><div class="ad">
 <div><a href="2-actie-tot-1-jan/a2-duo-samen-feed.jpg"><img src="2-actie-tot-1-jan/a2-duo-samen-feed.jpg" alt=""></a><div class="cap">Feed · a2-duo-samen-feed.jpg</div></div>
 <div><a href="2-actie-tot-1-jan/a2-duo-samen-story.jpg"><img src="2-actie-tot-1-jan/a2-duo-samen-story.jpg" alt=""></a><div class="cap">Story/Reels · a2-duo-samen-story.jpg</div></div>
 <div><h3>Duo · Samen is afzeggen moeilijker</h3><div class="id">Samen is afzeggen moeilijker.</div>
@@ -171,7 +222,10 @@ Eindejaarsactie t.e.m. 1 januari: tot 5 beurten gratis* op een duo- of triopakke
 Eindejaarsactie t.e.m. 1 januari: tot 5 beurten gratis* op een duo- of triopakket.
 
 *Neem 15, 20 of 25 beurten en krijg er 2, 3 of 5 gratis bij. Hoeveel je er krijgt, hangt af van je pakket. Actie t.e.m. 1 januari 2027. Algemene voorwaarden van toepassing.</div></div><div class="f"><div class="fl"><span>Kop</span><button data-c="Train samen: tot 5 beurten gratis*">Kopieer</button></div><div class="fv">Train samen: tot 5 beurten gratis*</div></div><div class="f"><div class="fl"><span>Beschrijving</span><button data-c="T.e.m. 1 januari 2027">Kopieer</button></div><div class="fv">T.e.m. 1 januari 2027</div></div><div class="f"><div class="fl"><span>Knop</span><button data-c="Meer informatie">Kopieer</button></div><div class="fv">Meer informatie</div></div><div class="f"><div class="fl"><span>Website-URL</span><button data-c="https://www.ptg-center.be/check/?utm_source=meta&amp;utm_medium=paid&amp;utm_campaign=actie-eindejaar&amp;utm_content=a2-duo-samen">Kopieer</button></div><div class="fv">https://www.ptg-center.be/check/?utm_source=meta&amp;utm_medium=paid&amp;utm_campaign=actie-eindejaar&amp;utm_content=a2-duo-samen</div></div><div class="f"><div class="fl"><span>Doelgroep (voorstel)</span><button data-c="Roeselare + 15 km · 22–55 jaar">Kopieer</button></div><div class="fv">Roeselare + 15 km · 22–55 jaar</div></div>
-</div></div><div class="ad">
+</div>
+<div class="rev" data-ad="a2-duo-samen"><div class="rb"><button type="button" class="go" data-s="ok">✓ Goedkeuren</button><button type="button" class="fx" data-s="fix">✎ Aanpassen</button><span class="st"></span></div>
+<textarea rows="2" maxlength="1000" placeholder="Feedback op deze ad: beeld, tekst, link… (wordt vanzelf bewaard)"></textarea></div>
+</div><div class="ad">
 <div><a href="2-actie-tot-1-jan/a3-solo-plan-feed.jpg"><img src="2-actie-tot-1-jan/a3-solo-plan-feed.jpg" alt=""></a><div class="cap">Feed · a3-solo-plan-feed.jpg</div></div>
 <div><a href="2-actie-tot-1-jan/a3-solo-plan-story.jpg"><img src="2-actie-tot-1-jan/a3-solo-plan-story.jpg" alt=""></a><div class="cap">Story/Reels · a3-solo-plan-story.jpg</div></div>
 <div><h3>1 op 1 · Volledig voor jou</h3><div class="id">Eén coach. Eén plan. Volledig voor jou.</div>
@@ -184,7 +238,10 @@ Eindejaarsactie t.e.m. 1 januari: tot 5 beurten gratis*.
 Eindejaarsactie t.e.m. 1 januari: tot 5 beurten gratis*.
 
 *Neem 15, 20 of 25 beurten en krijg er 2, 3 of 5 gratis bij. Hoeveel je er krijgt, hangt af van je pakket. Actie t.e.m. 1 januari 2027. Algemene voorwaarden van toepassing.</div></div><div class="f"><div class="fl"><span>Kop</span><button data-c="1 op 1: tot 5 beurten gratis*">Kopieer</button></div><div class="fv">1 op 1: tot 5 beurten gratis*</div></div><div class="f"><div class="fl"><span>Beschrijving</span><button data-c="T.e.m. 1 januari 2027">Kopieer</button></div><div class="fv">T.e.m. 1 januari 2027</div></div><div class="f"><div class="fl"><span>Knop</span><button data-c="Meer informatie">Kopieer</button></div><div class="fv">Meer informatie</div></div><div class="f"><div class="fl"><span>Website-URL</span><button data-c="https://www.ptg-center.be/check/?utm_source=meta&amp;utm_medium=paid&amp;utm_campaign=actie-eindejaar&amp;utm_content=a3-solo-plan">Kopieer</button></div><div class="fv">https://www.ptg-center.be/check/?utm_source=meta&amp;utm_medium=paid&amp;utm_campaign=actie-eindejaar&amp;utm_content=a3-solo-plan</div></div><div class="f"><div class="fl"><span>Doelgroep (voorstel)</span><button data-c="Roeselare + 15 km · 25–60 jaar">Kopieer</button></div><div class="fv">Roeselare + 15 km · 25–60 jaar</div></div>
-</div></div><div class="ad">
+</div>
+<div class="rev" data-ad="a3-solo-plan"><div class="rb"><button type="button" class="go" data-s="ok">✓ Goedkeuren</button><button type="button" class="fx" data-s="fix">✎ Aanpassen</button><span class="st"></span></div>
+<textarea rows="2" maxlength="1000" placeholder="Feedback op deze ad: beeld, tekst, link… (wordt vanzelf bewaard)"></textarea></div>
+</div><div class="ad">
 <div><a href="2-actie-tot-1-jan/a4-solo-nu-feed.jpg"><img src="2-actie-tot-1-jan/a4-solo-nu-feed.jpg" alt=""></a><div class="cap">Feed · a4-solo-nu-feed.jpg</div></div>
 <div><a href="2-actie-tot-1-jan/a4-solo-nu-story.jpg"><img src="2-actie-tot-1-jan/a4-solo-nu-story.jpg" alt=""></a><div class="cap">Story/Reels · a4-solo-nu-story.jpg</div></div>
 <div><h3>1 op 1 · Start voor nieuwjaar</h3><div class="id">Start nu. Dan ben je op 1 januari al bezig.</div>
@@ -197,7 +254,10 @@ Eindejaarsactie t.e.m. 1 januari: tot 5 beurten gratis* op je pakket.
 Eindejaarsactie t.e.m. 1 januari: tot 5 beurten gratis* op je pakket.
 
 *Neem 15, 20 of 25 beurten en krijg er 2, 3 of 5 gratis bij. Hoeveel je er krijgt, hangt af van je pakket. Actie t.e.m. 1 januari 2027. Algemene voorwaarden van toepassing.</div></div><div class="f"><div class="fl"><span>Kop</span><button data-c="Start voor nieuwjaar: tot 5 gratis*">Kopieer</button></div><div class="fv">Start voor nieuwjaar: tot 5 gratis*</div></div><div class="f"><div class="fl"><span>Beschrijving</span><button data-c="T.e.m. 1 januari 2027">Kopieer</button></div><div class="fv">T.e.m. 1 januari 2027</div></div><div class="f"><div class="fl"><span>Knop</span><button data-c="Meer informatie">Kopieer</button></div><div class="fv">Meer informatie</div></div><div class="f"><div class="fl"><span>Website-URL</span><button data-c="https://www.ptg-center.be/check/?utm_source=meta&amp;utm_medium=paid&amp;utm_campaign=actie-eindejaar&amp;utm_content=a4-solo-nu">Kopieer</button></div><div class="fv">https://www.ptg-center.be/check/?utm_source=meta&amp;utm_medium=paid&amp;utm_campaign=actie-eindejaar&amp;utm_content=a4-solo-nu</div></div><div class="f"><div class="fl"><span>Doelgroep (voorstel)</span><button data-c="Roeselare + 15 km · 25–55 jaar">Kopieer</button></div><div class="fv">Roeselare + 15 km · 25–55 jaar</div></div>
-</div></div><h2>Nieuwjaar: 5% korting op je pakket</h2>
+</div>
+<div class="rev" data-ad="a4-solo-nu"><div class="rb"><button type="button" class="go" data-s="ok">✓ Goedkeuren</button><button type="button" class="fx" data-s="fix">✎ Aanpassen</button><span class="st"></span></div>
+<textarea rows="2" maxlength="1000" placeholder="Feedback op deze ad: beeld, tekst, link… (wordt vanzelf bewaard)"></textarea></div>
+</div><h2>Nieuwjaar: 5% korting op je pakket</h2>
 <div class="meta"><span>Klaar om te starten op 1 januari 2027, t.e.m. 31 januari</span><span>2 ads</span><span>Map: meta/3-nieuwjaar</span></div>
 <p class="how">Eén campagne 'PTG · Nieuwjaar', doel Verkeer. Startdatum 1 januari 2027, einddatum 31 januari 2027. De link gaat naar de scan 'waar begin je'.</p>
 <div class="ad">
@@ -213,7 +273,10 @@ Schrijf je in januari in en krijg 5% korting op je pakket*.
 Schrijf je in januari in en krijg 5% korting op je pakket*.
 
 *5% korting op je pakket bij inschrijving t.e.m. 31 januari 2027. Algemene voorwaarden van toepassing.</div></div><div class="f"><div class="fl"><span>Kop</span><button data-c="Dit jaar wél volhouden: -5%*">Kopieer</button></div><div class="fv">Dit jaar wél volhouden: -5%*</div></div><div class="f"><div class="fl"><span>Beschrijving</span><button data-c="T.e.m. 31 januari 2027">Kopieer</button></div><div class="fv">T.e.m. 31 januari 2027</div></div><div class="f"><div class="fl"><span>Knop</span><button data-c="Meer informatie">Kopieer</button></div><div class="fv">Meer informatie</div></div><div class="f"><div class="fl"><span>Website-URL</span><button data-c="https://www.ptg-center.be/check/?profiel=uitstel&amp;utm_source=meta&amp;utm_medium=paid&amp;utm_campaign=nieuwjaar&amp;utm_content=n1-new-me">Kopieer</button></div><div class="fv">https://www.ptg-center.be/check/?profiel=uitstel&amp;utm_source=meta&amp;utm_medium=paid&amp;utm_campaign=nieuwjaar&amp;utm_content=n1-new-me</div></div><div class="f"><div class="fl"><span>Doelgroep (voorstel)</span><button data-c="Roeselare + 15 km · 20–60 jaar">Kopieer</button></div><div class="fv">Roeselare + 15 km · 20–60 jaar</div></div>
-</div></div><div class="ad">
+</div>
+<div class="rev" data-ad="n1-new-me"><div class="rb"><button type="button" class="go" data-s="ok">✓ Goedkeuren</button><button type="button" class="fx" data-s="fix">✎ Aanpassen</button><span class="st"></span></div>
+<textarea rows="2" maxlength="1000" placeholder="Feedback op deze ad: beeld, tekst, link… (wordt vanzelf bewaard)"></textarea></div>
+</div><div class="ad">
 <div><a href="3-nieuwjaar/n2-voornemen-feed.jpg"><img src="3-nieuwjaar/n2-voornemen-feed.jpg" alt=""></a><div class="cap">Feed · n2-voornemen-feed.jpg</div></div>
 <div><a href="3-nieuwjaar/n2-voornemen-story.jpg"><img src="3-nieuwjaar/n2-voornemen-story.jpg" alt=""></a><div class="cap">Story/Reels · n2-voornemen-story.jpg</div></div>
 <div><h3>Goed voornemen -5%</h3><div class="id">Je goede voornemen, 5% voordeliger.</div>
@@ -226,7 +289,10 @@ Wie zich in januari inschrijft, krijgt 5% korting op het pakket*.
 Wie zich in januari inschrijft, krijgt 5% korting op het pakket*.
 
 *5% korting op je pakket bij inschrijving t.e.m. 31 januari 2027. Algemene voorwaarden van toepassing.</div></div><div class="f"><div class="fl"><span>Kop</span><button data-c="5% korting op je pakket*">Kopieer</button></div><div class="fv">5% korting op je pakket*</div></div><div class="f"><div class="fl"><span>Beschrijving</span><button data-c="T.e.m. 31 januari 2027">Kopieer</button></div><div class="fv">T.e.m. 31 januari 2027</div></div><div class="f"><div class="fl"><span>Knop</span><button data-c="Meer informatie">Kopieer</button></div><div class="fv">Meer informatie</div></div><div class="f"><div class="fl"><span>Website-URL</span><button data-c="https://www.ptg-center.be/check/?profiel=uitstel&amp;utm_source=meta&amp;utm_medium=paid&amp;utm_campaign=nieuwjaar&amp;utm_content=n2-voornemen">Kopieer</button></div><div class="fv">https://www.ptg-center.be/check/?profiel=uitstel&amp;utm_source=meta&amp;utm_medium=paid&amp;utm_campaign=nieuwjaar&amp;utm_content=n2-voornemen</div></div><div class="f"><div class="fl"><span>Doelgroep (voorstel)</span><button data-c="Roeselare + 15 km · 20–60 jaar">Kopieer</button></div><div class="fv">Roeselare + 15 km · 20–60 jaar</div></div>
-</div></div><h2>Algemeen (laag pitje)</h2>
+</div>
+<div class="rev" data-ad="n2-voornemen"><div class="rb"><button type="button" class="go" data-s="ok">✓ Goedkeuren</button><button type="button" class="fx" data-s="fix">✎ Aanpassen</button><span class="st"></span></div>
+<textarea rows="2" maxlength="1000" placeholder="Feedback op deze ad: beeld, tekst, link… (wordt vanzelf bewaard)"></textarea></div>
+</div><h2>Algemeen (laag pitje)</h2>
 <div class="meta"><span>Enkel met een klein budget, of als de andere stilliggen</span><span>1 ad</span><span>Map: meta/4-algemeen</span></div>
 <p class="how">Mag in de doelgroep-campagne als extra advertentieset, met een laag budget.</p>
 <div class="ad">
@@ -238,7 +304,10 @@ Wie zich in januari inschrijft, krijgt 5% korting op het pakket*.
 Doe de gratis scan van 2 minuten: 7 korte vragen en je krijgt meteen je persoonlijk rapport. Daarna kies je een moment voor je gratis intake en gratis les bij PTG-Center in Roeselare.">Kopieer</button></div><div class="fv big">Personal training in Roeselare met alles erbij: een eigen schema, voedingsadvies, de PTG Coach-app en toegang tot de zaak, ook buiten je afspraken. Koffie en water staan klaar.
 
 Doe de gratis scan van 2 minuten: 7 korte vragen en je krijgt meteen je persoonlijk rapport. Daarna kies je een moment voor je gratis intake en gratis les bij PTG-Center in Roeselare.</div></div><div class="f"><div class="fl"><span>Kop</span><button data-c="Personal training in Roeselare">Kopieer</button></div><div class="fv">Personal training in Roeselare</div></div><div class="f"><div class="fl"><span>Beschrijving</span><button data-c="Gratis scan · 2 minuten">Kopieer</button></div><div class="fv">Gratis scan · 2 minuten</div></div><div class="f"><div class="fl"><span>Knop</span><button data-c="Meer informatie">Kopieer</button></div><div class="fv">Meer informatie</div></div><div class="f"><div class="fl"><span>Website-URL</span><button data-c="https://www.ptg-center.be/check/?utm_source=meta&amp;utm_medium=paid&amp;utm_campaign=algemeen&amp;utm_content=g1-alles-inbegrepen">Kopieer</button></div><div class="fv">https://www.ptg-center.be/check/?utm_source=meta&amp;utm_medium=paid&amp;utm_campaign=algemeen&amp;utm_content=g1-alles-inbegrepen</div></div><div class="f"><div class="fl"><span>Doelgroep (voorstel)</span><button data-c="Roeselare + 15 km · 22–60 jaar">Kopieer</button></div><div class="fv">Roeselare + 15 km · 22–60 jaar</div></div>
-</div></div>
+</div>
+<div class="rev" data-ad="g1-alles-inbegrepen"><div class="rb"><button type="button" class="go" data-s="ok">✓ Goedkeuren</button><button type="button" class="fx" data-s="fix">✎ Aanpassen</button><span class="st"></span></div>
+<textarea rows="2" maxlength="1000" placeholder="Feedback op deze ad: beeld, tekst, link… (wordt vanzelf bewaard)"></textarea></div>
+</div>
 <h2>Komt nog</h2>
 <p class="how">De actie 'iets winnen' maken we zodra de prijs en de regels vastliggen.</p>
 </div>
@@ -249,4 +318,69 @@ document.addEventListener("click", async (e) => {
   try { await navigator.clipboard.writeText(t); } catch { const x = document.createElement("textarea"); x.value = t; document.body.append(x); x.select(); document.execCommand("copy"); x.remove(); }
   b.textContent = "Gekopieerd"; b.classList.add("ok"); setTimeout(() => { b.textContent = "Kopieer"; b.classList.remove("ok"); }, 1500);
 });
+
+/* Goedkeuren en feedback: bewaard in de PTG-app, zodat iedereen met deze link hetzelfde ziet. */
+const API = "https://app.ptg-center.be/api/advertenties";
+const cards = [...document.querySelectorAll(".rev")];
+const state = {};
+const tijd = (iso) => new Date(iso).toLocaleString("nl-BE", { day: "numeric", month: "short", hour: "2-digit", minute: "2-digit" });
+function show(r) {
+  const s = state[r.dataset.ad] || { status: "", text: "" };
+  r.querySelector(".go").classList.toggle("on", s.status === "ok");
+  r.querySelector(".fx").classList.toggle("on", s.status === "fix");
+  const card = r.closest(".ad");
+  card.classList.toggle("is-ok", s.status === "ok");
+  card.classList.toggle("is-fix", s.status === "fix");
+  const ta = r.querySelector("textarea");
+  if (document.activeElement !== ta) ta.value = s.text || "";
+}
+function tel() {
+  const v = cards.map((r) => (state[r.dataset.ad] || {}).status || "");
+  document.getElementById("cnt-ok").textContent = v.filter((x) => x === "ok").length;
+  document.getElementById("cnt-fix").textContent = v.filter((x) => x === "fix").length;
+  document.getElementById("cnt-open").textContent = v.filter((x) => !x).length;
+}
+function melding(r, t, fout) { const st = r.querySelector(".st"); st.textContent = t; st.classList.toggle("err", Boolean(fout)); }
+async function laad() {
+  try {
+    const res = await fetch(API, { cache: "no-store" });
+    const { reviews } = await res.json();
+    for (const x of reviews) state[x.ad] = x;
+    cards.forEach((r) => { show(r); const s = state[r.dataset.ad]; if (s && (s.status || s.text)) melding(r, "Bewaard · " + tijd(s.updated_at)); });
+    document.getElementById("bar-st").textContent = "";
+  } catch { document.getElementById("bar-st").textContent = "Kon de feedback niet ophalen. Ben je online?"; }
+  tel();
+}
+async function bewaar(r) {
+  const ad = r.dataset.ad, s = state[ad] || { status: "", text: "" };
+  melding(r, "Bewaren…");
+  try {
+    const res = await fetch(API, { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ ad, status: s.status, text: s.text }) });
+    const body = await res.json().catch(() => ({}));
+    if (!res.ok) throw new Error(body.error || "Niet bewaard.");
+    s.updated_at = body.review.updated_at;
+    melding(r, "Bewaard · " + tijd(body.review.updated_at));
+  } catch (e) { melding(r, (e.message || "Niet bewaard.") + " Probeer opnieuw.", true); }
+}
+const timers = {};
+for (const r of cards) {
+  r.addEventListener("click", (e) => {
+    const b = e.target.closest("button[data-s]"); if (!b) return;
+    const s = (state[r.dataset.ad] ||= { status: "", text: "" });
+    s.status = s.status === b.dataset.s ? "" : b.dataset.s;
+    show(r); tel(); bewaar(r);
+  });
+  const ta = r.querySelector("textarea");
+  ta.addEventListener("input", () => {
+    const s = (state[r.dataset.ad] ||= { status: "", text: "" });
+    s.text = ta.value;
+    if (ta.value.trim() && !s.status) { s.status = "fix"; show(r); tel(); }
+    melding(r, "Typen…");
+    clearTimeout(timers[r.dataset.ad]);
+    timers[r.dataset.ad] = setTimeout(() => { timers[r.dataset.ad] = 0; bewaar(r); }, 1200);
+  });
+  ta.addEventListener("blur", () => { if (timers[r.dataset.ad]) { clearTimeout(timers[r.dataset.ad]); timers[r.dataset.ad] = 0; bewaar(r); } });
+}
+laad();
+document.addEventListener("visibilitychange", () => { if (document.visibilityState === "visible" && !document.querySelector(".rev textarea:focus")) laad(); });
 </script></html>
